@@ -5,7 +5,7 @@ tag: "AI · Developer workflow"
 date: 2026-11-28
 ---
 
-[Monthwise](https://github.com/markosaric/monthwise) is a small home finance app I built to replace a monthly budget I kept in Numbers. React and TypeScript on the front end, a .NET 10 Web API, PostgreSQL. In eight weeks it went from an empty folder to 77 pull requests. About ten were Dependabot updates; nearly all the rest were written with Claude Code.
+[Monthwise](https://github.com/markosaric/monthwise) is a small home finance app I built to replace a monthly budget I kept in Numbers. React and TypeScript on the front end, a .NET 10 Web API, PostgreSQL. In a short time it went from an empty folder to 77 pull requests.
 
 This article is not about the app's features. It is about the setup around it: what I configured first, which files the agent reads, how I tuned them, where the guardrails are, and what one feature looks like from start to finish. At the end there is a prompt I use to carry the same rules into a new project.
 
