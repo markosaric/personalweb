@@ -230,16 +230,33 @@ we build. Read its CLAUDE.md, CONTRIBUTING.md, docs/plans/_TEMPLATE.md,
 one requirements document in docs/feature-requirements/, docs/decisions/README.md,
 the skills in .claude/skills/ and the CI workflow.
 
-Then propose the first commit for the new repo, with no code:
+Before you write anything, grill me about the new project. Ask one
+question at a time, push back on vague answers, and keep going until
+nothing project-specific is left open:
+- the domain: main terms, entities, rules that must never be broken
+  (like "money is integer cents" in Monthwise)
+- users and access: who signs in, roles, what must stay private
+- data: what is stored, where it comes from, what is sensitive,
+  retention, backup and export
+- stack and architecture choices that need an ADR
+- hosting, environments and how a release reaches production
+- languages, accessibility and devices
+- testing: what must be tested against real services
+- what is out of scope for the first version
+Then summarise the answers and wait for my OK.
+
+Only then propose the first commit for the new repo, with no code:
 - README.md: a short description
-- docs/INIT.md: goal, domain, first data model, architecture
+- docs/INIT.md: goal, domain, first data model, architecture,
+  written from my answers
 - CONTRIBUTING.md: the same feature workflow (branch, requirements,
   plan, staged implementation, approved commit message, squash-merged PR),
   rebase workflow, Conventional Commits and secrets rules
 - docs/plans/_TEMPLATE.md and docs/feature-requirements/_TEMPLATE.md
-- docs/decisions/README.md with an empty ADR template
+- docs/decisions/: README.md, an ADR template and one ADR for each
+  decision we made while you grilled me
 - CLAUDE.md: under 20 lines, pointing to the files above, with only the
-  rules that are most often broken
+  rules that are most often broken, including the new domain rules
 - .claude/settings.json with deny rules for secrets and pushes to main
 - .claude/skills/: new-feature and requirement-change, adapted to the
   files above (leave release and screenshots for later, when this
@@ -249,12 +266,12 @@ Then propose the first commit for the new repo, with no code:
 Rules:
 - Leave out everything specific to Monthwise: finance terms, integer
   cents, Croatian texts, household login.
-- List the domain rules this project will need instead, as open questions.
-- Ask me about anything you are unsure of before you write the files.
+- Every project-specific line must come from my answers, not from
+  Monthwise and not from guesses.
 - Show me the files before you commit anything.
 ```
 
-The important parts are the second paragraph and the "leave out" rule. Without them the agent happily copies Monthwise's money rules into a project that has no money in it.
+The important parts are "HOW we work, not WHAT we build" and the grilling step. The workflow comes from Monthwise; everything about the new domain comes from my answers. Without the grilling, the agent fills the gaps with guesses, or happily copies Monthwise's money rules into a project that has no money in it.
 
 ## 7. What I learned and what I would improve
 
