@@ -84,7 +84,7 @@ A few things I learned about writing these files:
 
 ### From repeated prompts to project skills
 
-`CLAUDE.md` holds rules. It is not a good place for procedures with ten steps that I only need sometimes, like a release. Those belong in skills, and this is the one thing I would do differently: I wrote mine too late. All five came in one pull request ([#78](https://github.com/markosaric/monthwise/pull/78)), after about 77 pull requests in which I typed the same long instructions again and again.
+> `CLAUDE.md` holds rules. It is not a good place for procedures with ten steps that I only need sometimes, like a release. Those belong in skills, and this is the one thing I would do differently: I wrote mine too late. All five came in one pull request ([#78](https://github.com/markosaric/monthwise/pull/78)), after about 77 pull requests in which I typed the same long instructions again and again.
 
 The sweet spot is the second or third time a procedure repeats. After the first time you don't know yet what is really part of it. By the third time you know the steps, you know where the agent goes wrong, and every further repetition is a prompt you could have saved. Skills live in the repo under [`.claude/skills/`](https://github.com/markosaric/monthwise/tree/main/.claude/skills), so every session and every clone has them.
 
