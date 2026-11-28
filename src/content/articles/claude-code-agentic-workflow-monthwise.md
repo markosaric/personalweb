@@ -15,7 +15,9 @@ This article is not about the app's features. It is about the setup around it: w
 
 The initial setup for Monthwise was light. I added two plugin marketplaces from Anthropic, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), and turned on only four plugins: Claude in Chrome, GitHub, [github](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/github) and [Microsoft Learn](https://github.com/MicrosoftDocs/mcp).
 
-That was enough for almost the whole project. No custom skills at the start: those came at the end, out of the project's own documents (see [section 3](#from-repeated-prompts-to-project-skills)). The rule I follow: add a skill when I notice I keep typing the same instructions. If a procedure repeats two or three times, it deserves a skill. If it happened once, it belongs in the prompt.
+That was enough for almost the whole project. No custom skills at the start: those came at the end, out of the project's own documents (see [section 3](#from-repeated-prompts-to-project-skills)).
+
+> **The rule I follow:** add a skill when I notice I keep typing the same instructions. If a procedure repeats two or three times, it deserves a skill. If it happened once, it belongs in the prompt.
 
 ## 2. The first files in a new repo
 
