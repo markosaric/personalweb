@@ -11,7 +11,7 @@ This article is not about the app's features. It is about the setup around it: w
 
 ## 1. Plugins and skills: start small
 
-It is tempting to install every plugin you can find. Don't. Every skill adds a description the model reads to decide when to use it, and a long list of half-relevant skills makes the choice worse, not better.
+> It is tempting to install every plugin you can find. **Don't.** Every skill adds a description the model reads to decide when to use it, and a long list of half-relevant skills makes the choice worse, not better.
 
 The initial setup for Monthwise was light. I added two plugin marketplaces from Anthropic, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), and turned on only four plugins: Claude in Chrome, GitHub, [github](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/github) and [Microsoft Learn](https://github.com/MicrosoftDocs/mcp).
 
