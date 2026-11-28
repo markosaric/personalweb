@@ -15,13 +15,6 @@ It is tempting to install every plugin you can find. Don't. Every skill adds a d
 
 The initial setup for Monthwise was light. I added two plugin marketplaces from Anthropic, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), and turned on only four plugins: Claude in Chrome, GitHub, [github](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/github) and [Microsoft Learn](https://github.com/MicrosoftDocs/mcp).
 
-On top of that, the built-in commands do a lot:
-
-| Command | Why |
-| --- | --- |
-| `/init` | Writes a first `CLAUDE.md` from the code. Useful once the repo has code; on an empty repo I write it myself (see [section 2](#2-the-first-files-in-a-new-repo)). |
-| `/code-review` and `/security-review` | A second pass over the staged diff before I review it myself. |
-
 That was enough for almost the whole project. No custom skills at the start: those came at the end, out of the project's own documents (see [section 3](#from-repeated-prompts-to-project-skills)). The rule I follow: add a skill when I notice I keep typing the same instructions. If a procedure repeats two or three times, it deserves a skill. If it happened once, it belongs in the prompt.
 
 ## 2. The first files in a new repo
@@ -36,6 +29,8 @@ The [very first commit](https://github.com/markosaric/monthwise/commit/64bcf04) 
 | [`docs/plans/_TEMPLATE.md`](https://github.com/markosaric/monthwise/blob/main/docs/plans/_TEMPLATE.md) | The shape every plan follows. |
 | [`CLAUDE.md`](https://github.com/markosaric/monthwise/blob/main/CLAUDE.md) | Short pointers for the agent. |
 | [`.gitignore`](https://github.com/markosaric/monthwise/blob/main/.gitignore) | Including `.env*` and the private budget files, from day one. |
+
+The built-in `/init` command writes a `CLAUDE.md` by reading the code, so on an empty repo it has nothing to work with. Instead, I described the project and the old Numbers workbook, and Claude wrote these six files with me. `/init` becomes useful later, once there is code: run it to check what the agent sees in the codebase and compare it with your `CLAUDE.md`.
 
 `CLAUDE.md` is loaded into every session, so I keep it short and make it point to the other documents instead of repeating them. The [first version](https://github.com/markosaric/monthwise/blob/64bcf04/CLAUDE.md) had twelve lines:
 
