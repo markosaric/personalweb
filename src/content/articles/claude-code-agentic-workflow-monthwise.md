@@ -70,7 +70,7 @@ The second step was a [plan for the architecture skeleton](https://github.com/ma
 
 A good setup means my prompts can be one sentence: "add money lending". Everything else the agent already knows from the files. Getting there is iterative. Every time I had to correct the agent, I asked myself one question: **was this a one-off, or a rule?** If it was a rule, it went into a file, not into my next prompt.
 
-Over eight weeks, [`CLAUDE.md`](https://github.com/markosaric/monthwise/blob/main/CLAUDE.md) grew from six rules to about seventeen. Each new line came from a real correction:
+In that short time, [`CLAUDE.md`](https://github.com/markosaric/monthwise/blob/main/CLAUDE.md) grew from six rules to about seventeen. Each new line came from a real correction:
 
 | Rule added | What happened before |
 | --- | --- |
@@ -266,7 +266,7 @@ The important parts are the second paragraph and the "leave out" rule. Without t
 
 ## 7. What I learned and what I would improve
 
-After eight weeks, a few things proved themselves:
+Even in that short time, a few things proved themselves:
 
 - **Documents before code pays off.** The first commit had no code, and every session since has started from the same picture of the project.
 - **Requirements are the most valuable gate.** Separating *what* from *how* and approving each on its own caught more problems than any code review.
