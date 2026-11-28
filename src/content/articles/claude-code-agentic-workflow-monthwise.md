@@ -13,14 +13,7 @@ This article is not about the app's features. It is about the setup around it: w
 
 It is tempting to install every plugin you can find. Don't. Every skill adds a description the model reads to decide when to use it, and a long list of half-relevant skills makes the choice worse, not better.
 
-The initial setup for Monthwise was light. I added two plugin marketplaces from Anthropic, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), and turned on only four plugins:
-
-| Plugin | Why |
-| --- | --- |
-| Claude in Chrome (local MCP server) | Lets the agent open the running app in my browser, click through a screen and read the console. |
-| GitHub (built-in integration) | Access to the repository from Claude Code. |
-| [github](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/github) (connector from claude-plugins-official) | Branches, pull requests and CI results without leaving the session. |
-| [Microsoft Learn](https://github.com/MicrosoftDocs/mcp) (connector by Microsoft) | Current .NET and Azure documentation instead of what the model remembers. |
+The initial setup for Monthwise was light. I added two plugin marketplaces from Anthropic, [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), and turned on only four plugins: Claude in Chrome, GitHub, [github](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/github) and [Microsoft Learn](https://github.com/MicrosoftDocs/mcp).
 
 On top of that, the built-in commands do a lot:
 
