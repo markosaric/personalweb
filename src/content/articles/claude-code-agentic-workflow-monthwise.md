@@ -58,7 +58,9 @@ The second step was a [plan for the architecture skeleton](https://github.com/ma
 
 ## 3. Tuning the files so prompts stay short
 
-A good setup means my prompts can be one sentence: "add money lending". Everything else the agent already knows from the files. Getting there is iterative. Every time I had to correct the agent, I asked myself one question: **was this a one-off, or a rule?** If it was a rule, it went into a file, not into my next prompt.
+A good setup means my prompts can be one sentence: "add money lending". Everything else the agent already knows from the files. Getting there is iterative.
+
+> Every time I had to correct the agent, I asked myself one question: **was this a one-off, or a rule?** If it was a rule, it went into a file, not into my next prompt.
 
 In that short time, [`CLAUDE.md`](https://github.com/markosaric/monthwise/blob/main/CLAUDE.md) grew from six rules to about seventeen. Each new line came from a real correction:
 
