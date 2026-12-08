@@ -186,3 +186,14 @@ h2 {
   white-space: nowrap;
   border: 0;
 }
+
+/* Deep Dives track colour. Elements carry their track's two colours as
+   --c-light and --c-dark (see trackStyle in src/lib/learn.ts); this picks
+   the one for the current scheme as --c. */
+.track-c {
+  --c: var(--c-light);
+}
+
+:root[data-theme='dark'] .track-c {
+  --c: var(--c-dark);
+}

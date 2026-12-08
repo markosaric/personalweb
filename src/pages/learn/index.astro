@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Contact from '../../components/Contact.astro';
+import TrackCards from '../../components/learn/TrackCards.astro';
+import WeekCards from '../../components/learn/WeekCards.astro';
+import { formatDay, formatWeek, getLearn, lessonUrl, trackStyle } from '../../lib/learn';
+import { learn as copy } from '../../data/learn';
+import { profile } from '../../data/profile';
+
+const { tracks, lessons, trackById, lessonsByTrack, weeks, latest } = await getLearn();
+const earlier = weeks.slice(1);
+---
+
+<Base title={`${copy.title} · ${profile.name}`} description={copy.tagline}>
+  <Header base="/" />
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>{copy.title}</h1>
+        <p class="lede muted">{copy.tagline}</p>
+        <p class="facts muted">{tracks.length} tracks · {lessons.length === 1 ? '1 lesson' : `${lessons.length} lessons`} so far</p>
+
+        {
+          latest ? (
+            <>
+              <div class="sub">
+                <h2>This week's lessons</h2>
+                <span class="muted">Week of {formatWeek(latest.week)}</span>
+              </div>
+              <WeekCards week={latest} trackById={trackById} />
+            </>
+          ) : (
+            <p class="empty">The first lessons are on their way. Check back on Monday.</p>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="container">
+        <h2 class="section-title">Tracks</h2>
+        <TrackCards tracks={tracks} lessonsByTrack={lessonsByTrack} />
+      </div>
+    </section>
+
+    {
+      earlier.length > 0 && (
+        <section class="section">
+          <div class="container">
+            <h2 class="section-title">Earlier weeks</h2>
+            {earlier.map((w) => (
+              <div class="week">
+                <h3 class="muted">Week of {formatWeek(w.week)}</h3>
+                <ul>
+                  {w.lessons.map((l) => {
+                    const t = trackById.get(l.data.track.id)!;
+                    return (
+                      <li class="track-c" style={trackStyle(t)}>
+                        <span class="tag">{t.data.short}</span>
+                        <a href={lessonUrl(l)}>{l.data.title}</a>
+                        <span class="muted day">{formatDay(l.data.date)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </main>
+  <Contact />
+</Base>
+
+<style>
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.1;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .facts {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 48px 0 14px;
+  }
+
+  .sub h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .sub span {
+    font-size: 14px;
+  }
+
+  .empty {
+    margin: 40px 0 0;
+    font-size: 17px;
+  }
+
+  .week + .week {
+    margin-top: 32px;
+  }
+
+  .week h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .week ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .week li {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c);
+  }
+
+  .week a {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .week a:hover {
+    text-decoration: underline;
+  }
+
+  .day {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .week li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:links": "node scripts/check-lesson-links.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
