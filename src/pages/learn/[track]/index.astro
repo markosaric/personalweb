@@ -1,0 +1,169 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Contact from '../../../components/Contact.astro';
+import { formatDay, formatWeek, getLearn, groupByWeek, lessonUrl, trackStyle, type Lesson, type Track } from '../../../lib/learn';
+import { learn as copy } from '../../../data/learn';
+import { profile } from '../../../data/profile';
+
+export async function getStaticPaths() {
+  const { tracks, lessonsByTrack } = await getLearn();
+  return tracks.map((track) => ({ params: { track: track.id }, props: { track, lessons: lessonsByTrack.get(track.id) ?? [] } }));
+}
+
+interface Props {
+  track: Track;
+  lessons: Lesson[];
+}
+
+const { track, lessons } = Astro.props;
+// Lessons are numbered in the order they were studied, across all months.
+const number = new Map(lessons.map((l, i) => [l.id, i + 1]));
+const weeks = groupByWeek(lessons);
+---
+
+<Base title={`${track.data.title} · ${copy.title} · ${profile.name}`} description={track.data.blurb}>
+  <Header base="/" />
+  <main class="section stripe track-c" style={trackStyle(track)}>
+    <div class="container">
+      <a href="/learn/" class="back">← {copy.title}</a>
+      <p class="tag">Track · {track.data.short}</p>
+      <h1>{track.data.title}</h1>
+      <p class="lede muted">{track.data.blurb}</p>
+
+      {weeks.length === 0 && <p class="empty">The first lessons in this track are on their way. New lessons go up every Monday.</p>}
+
+      {
+        weeks.map((w) => (
+          <section class="week">
+            <h2 class="muted">Week of {formatWeek(w.week)}</h2>
+            <ol>
+              {w.lessons.map((l) => (
+                <li>
+                  <span class="n">{number.get(l.id)}</span>
+                  <a href={lessonUrl(l)}>{l.data.title}</a>
+                  <span class="m muted">
+                    {formatDay(l.data.date)} · {l.data.minutes} min
+                  </span>
+                  <p class="muted">{l.data.summary}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+  <Contact />
+</Base>
+
+<style>
+  .stripe {
+    border-top: 6px solid var(--c);
+  }
+
+  .container {
+    max-width: 880px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .tag {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--c);
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.1;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .empty {
+    margin: 40px 0 0;
+  }
+
+  .week {
+    margin-top: 40px;
+  }
+
+  .week h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.6em minmax(0, 1fr) auto;
+    gap: 2px 14px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .n {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--c);
+    text-align: right;
+  }
+
+  li a {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+  }
+
+  .m {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  li p {
+    grid-column: 2 / -1;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    li {
+      grid-template-columns: 2em minmax(0, 1fr);
+    }
+
+    .m,
+    li p {
+      grid-column: 2;
+    }
+  }
+</style>

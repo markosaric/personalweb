@@ -8,23 +8,32 @@ import About from '../components/About.astro';
 import Certifications from '../components/Certifications.astro';
 import Articles from '../components/Articles.astro';
 import Contact from '../components/Contact.astro';
+import Learn from '../components/Learn.astro';
+import { getLearn } from '../lib/learn';
 import { profile } from '../data/profile';
 
 const latestArticles = (await getCollection('articles', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 const showArticles = latestArticles.length > 0;
+const learn = await getLearn();
+const showLearn = learn.lessons.length > 0;
+
+// Sections after Talks alternate plain and tinted backgrounds; Talks is tinted,
+// so the first one after it is plain. Hidden sections are skipped.
+const after = [showArticles && 'articles', showLearn && 'learn', 'about', 'certs'].filter(Boolean);
+const band = (id: string) => after.indexOf(id) % 2 === 1;
 ---
 
 <Base title={`${profile.name} · Software Developer and Conference Speaker`} description={profile.description}>
-  <Header showArticles={showArticles} />
+  <Header />
   <main>
     <Hero />
     <Talks />
     {showArticles && <Articles articles={latestArticles} />}
-    {/* Sections alternate plain and tinted backgrounds; Talks is tinted. */}
-    <About band={showArticles} />
-    <Certifications band={!showArticles} />
+    {showLearn && <Learn {...learn} latest={learn.latest!} band={band('learn')} />}
+    <About band={band('about')} />
+    <Certifications band={band('certs')} />
   </main>
   <Contact />
 </Base>

@@ -1,14 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
+
 interface Props {
-  showArticles: boolean;
   /** Prefix for the section links: '' on the homepage, '/' on other pages. */
   base?: string;
 }
 
-const { showArticles, base = '' } = Astro.props;
+const { base = '' } = Astro.props;
+
+// Articles and Deep Dives get a menu link once they have published content,
+// the same rule the homepage uses to show their sections.
+const showArticles = (await getCollection('articles', ({ data }) => !data.draft)).length > 0;
+const showLearn = (await getCollection('lessons', ({ data }) => !data.draft)).length > 0;
+
 const links = [
   { href: `${base}#talks`, label: 'Speaking' },
   ...(showArticles ? [{ href: `${base}#articles`, label: 'Articles' }] : []),
+  ...(showLearn ? [{ href: `${base}#learn`, label: 'Deep Dives' }] : []),
   { href: `${base}#about`, label: 'About' },
   { href: `${base}#certs`, label: 'Certifications' },
   { href: '#contact', label: 'Contact' },

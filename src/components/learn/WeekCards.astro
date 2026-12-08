@@ -1,0 +1,72 @@
+---
+import { formatDay, lessonUrl, trackStyle, type Track, type Week } from '../../lib/learn';
+
+interface Props {
+  week: Week;
+  trackById: Map<string, Track>;
+}
+
+const { week, trackById } = Astro.props;
+---
+
+<ul class="week">
+  {
+    week.lessons.map((l) => {
+      const track = trackById.get(l.data.track.id)!;
+      return (
+        <li>
+          <a class="lesson track-c" href={lessonUrl(l)} style={trackStyle(track)}>
+            <small class="muted">
+              {formatDay(l.data.date)} · <span class="tag">{track.data.short}</span>
+            </small>
+            <b>{l.data.title}</b>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .week {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 10px;
+  }
+
+  .lesson {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--c);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .lesson:hover {
+    color: var(--text);
+    border-color: var(--c);
+  }
+
+  small {
+    font-size: 12.5px;
+  }
+
+  .tag {
+    font-weight: 600;
+    color: var(--c);
+  }
+
+  b {
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+</style>

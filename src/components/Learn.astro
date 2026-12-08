@@ -1,0 +1,86 @@
+---
+import TrackCards from './learn/TrackCards.astro';
+import WeekCards from './learn/WeekCards.astro';
+import { formatWeek, type Lesson, type Track, type Week } from '../lib/learn';
+import { learn } from '../data/learn';
+
+interface Props {
+  tracks: Track[];
+  lessonsByTrack: Map<string, Lesson[]>;
+  trackById: Map<string, Track>;
+  latest: Week;
+  /** Tinted background, so sections alternate. */
+  band?: boolean;
+}
+
+const { tracks, lessonsByTrack, trackById, latest, band = false } = Astro.props;
+const n = latest.lessons.length;
+---
+
+<section id="learn" class:list={['section', { band }]}>
+  <div class="container">
+    <div class="head">
+      <div>
+        <h2 class="section-title">{learn.title}</h2>
+        <p class="lede muted">{learn.tagline}</p>
+      </div>
+      <a class="all" href="/learn/">All lessons →</a>
+    </div>
+
+    <div class="sub">
+      <h3>This week's lessons</h3>
+      <span class="muted">Week of {formatWeek(latest.week)} · {n === 1 ? '1 lesson' : `${n} lessons`}</span>
+    </div>
+    <WeekCards week={latest} trackById={trackById} />
+
+    <h3 class="sub">Tracks</h3>
+    <TrackCards tracks={tracks} lessonsByTrack={lessonsByTrack} />
+  </div>
+</section>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px 24px;
+  }
+
+  .head .section-title {
+    margin-bottom: 12px;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .all {
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 40px 0 14px;
+    font-family: var(--font-display);
+    font-size: 20px;
+  }
+
+  .sub h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .sub span {
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+</style>

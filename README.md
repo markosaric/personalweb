@@ -51,6 +51,8 @@ The site is hosted on Cloudflare Workers, which builds straight from this repo: 
 | Experience timeline | `src/data/jobs.ts` |
 | Certifications (order, badge images) | `src/data/certifications.ts` |
 | Articles (Markdown) | `src/content/articles/*.md` |
+| Deep Dives tracks (Markdown) | `src/content/learn/tracks/*.md` |
+| Deep Dives lessons (Markdown) | `src/content/learn/lessons/<week>/*.md` |
 | Images | `src/assets/` (optimised to WebP at build time) |
 
 The hero numbers are computed at build time: years in software from 2009, sessions delivered from the past-talks list (a row covering several events sets `sessions`), and certifications from the certifications list.
@@ -107,6 +109,46 @@ Article body.
 ```
 
 The "Latest articles" section and its menu link appear once there is at least one article. Each article gets its own page at `/articles/<file-name>/`, linked from its card. The body supports headings, lists, tables, quotes and code blocks.
+
+### Deep Dives (`/learn/`)
+
+Short lessons in five permanent tracks (C#, .NET, EF & SQL Server, Azure, AI coding agents), released once a week. A weekly scheduled task opens a pull request every Monday with the lessons finished the week before; merging it is the release. The homepage band and the "Deep Dives" menu link appear once at least one lesson exists.
+
+Pages: `/learn/` (this week's lessons, the tracks, earlier weeks), `/learn/<track>/` (lessons grouped by week, newest first) and `/learn/<track>/<slug>/` (a lesson, on the article layout).
+
+A lesson is `src/content/learn/lessons/<week>/<track>-<n>-<slug>.md`, where `<week>` is the Monday of its release week and `<track>` is a file name from `src/content/learn/tracks/`. The URL uses only `<track>` and `<slug>`, so a lesson keeps its address whichever week it ships in.
+
+```md
+---
+title: Union types and closed hierarchies
+track: csharp
+date: 2026-12-07          # the lesson's day in the study plan
+week: 2026-12-07          # Monday of the week it is released in
+order: 1                  # optional, lesson number in its monthly cycle
+goal: you can model "exactly one of these" values so the compiler checks every `switch`.
+summary: One or two sentences for cards and search results.
+minutes: 15               # optional, 15 by default
+links:                    # "Read more"
+  - title: Union types (C# reference)
+    url: https://learn.microsoft.com/...
+    note: Microsoft Learn  # optional
+next:                     # "Try this in your codebase"
+  - Find a method that returns a status enum plus nullable payloads.
+---
+
+## Why it matters
+...
+```
+
+`goal` follows "By the end" on the page. Backticks in `goal` and `next` become code. `npm run check:links` checks every `links` URL (or pass lesson files or folders to check only those).
+
+| Light | Dark |
+| --- | --- |
+| ![Deep Dives homepage band, light](docs/screenshots/learn-band-light.png) | ![Deep Dives homepage band, dark](docs/screenshots/learn-band-dark.png) |
+| ![Track page, light](docs/screenshots/learn-track-light.png) | ![Track page, dark](docs/screenshots/learn-track-dark.png) |
+| ![Lesson page, light](docs/screenshots/learn-lesson-light.png) | ![Lesson page, dark](docs/screenshots/learn-lesson-dark.png) |
+
+The screenshots use test lessons that are not in the repo.
 
 ## Theme
 
