@@ -30,14 +30,14 @@ const jsonLd = {
   inLanguage: 'en',
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
-  image: new URL('/og-default.jpg', site).href,
+  image: new URL(`/og/articles/${article.id}.png`, site).href,
   author: { '@type': 'Person', '@id': new URL('/#person', site).href, name: profile.name, url: site.href },
   publisher: { '@type': 'Person', '@id': new URL('/#person', site).href, name: profile.name },
   isPartOf: { '@id': new URL('/#website', site).href },
 };
 ---
 
-<Base title={`${title} · ${profile.name}`} description={summary} type="article" published={date} modified={updated} jsonLd={jsonLd}>
+<Base title={`${title} · ${profile.name}`} description={summary} type="article" image={`/og/articles/${article.id}.png`} imageAlt={title} published={date} modified={updated} jsonLd={jsonLd}>
   <Header base="/" />
   <main class="section">
     <article class="article">
