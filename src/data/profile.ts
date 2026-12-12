@@ -4,7 +4,10 @@ export const profile = {
   tagline:
     'Technology enthusiast building solutions and sharing knowledge. Senior Software Engineer at Syskit, speaking about Azure, DevOps, .NET and AI since 2017.',
   description:
-    'Marko Šarić: Senior Software Engineer at Syskit, conference speaker and Microsoft Certified Professional. Talks on Azure, DevOps, .NET and AI.',
+    'Marko Šarić, Senior Software Engineer at Syskit and conference speaker. Talks and articles on Azure, DevOps, .NET and AI.',
+  jobTitle: 'Senior Software Engineer',
+  employer: { name: 'Syskit', url: 'https://www.syskit.com' },
+  location: 'Zagreb, Croatia',
   about:
     'I started as a .NET developer in 2009 and have since led teams, run Scrum, and designed DevOps processes and cloud architecture on Azure. Today I am a Senior Software Engineer at Syskit in Zagreb. Off the keyboard: mountain biking, fitness and guitar.',
   /** Used for the "years in software" figure, computed at build time. */

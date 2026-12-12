@@ -1,6 +1,6 @@
 ---
 title: "Setting up an agentic workflow in Claude Code"
-summary: "How I set up Claude Code for a home project: the first files, the rules that keep it on track, and how a feature goes from an idea to a merged pull request."
+summary: "How I set up Claude Code for a home project: the first files, the rules that keep it on track, and how a feature goes from idea to merged pull request."
 tag: "AI · Developer workflow"
 date: 2026-11-28
 ---

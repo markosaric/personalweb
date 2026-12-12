@@ -22,7 +22,7 @@ const number = new Map(lessons.map((l, i) => [l.id, i + 1]));
 const weeks = groupByWeek(lessons);
 ---
 
-<Base title={`${track.data.title} · ${copy.title} · ${profile.name}`} description={track.data.blurb}>
+<Base title={`${track.data.title} · ${copy.title} · ${profile.name}`} description={track.data.blurb} noindex={lessons.length === 0}>
   <Header base="/" />
   <main class="section stripe track-c" style={trackStyle(track)}>
     <div class="container">

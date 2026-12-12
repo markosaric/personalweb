@@ -1,13 +1,44 @@
 ---
+// Fonts are bundled from @fontsource and served from this site, so the first
+// paint doesn't wait on Google Fonts. Each file covers latin and latin-ext.
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
 import '../styles/global.css';
+import { profile } from '../data/profile';
 
 interface Props {
   title: string;
   description: string;
+  /** Share image path or URL; defaults to the stage photo in public/. */
+  image?: string;
+  imageAlt?: string;
+  /** 'article' adds article:* tags; everything else is a 'website'. */
+  type?: 'website' | 'article';
+  published?: Date;
+  modified?: Date;
+  /** Keeps the page out of search results (e.g. sections with no content yet). */
+  noindex?: boolean;
+  /** Structured data, rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const {
+  title,
+  description,
+  image = '/og-default.jpg',
+  imageAlt = `${profile.name} speaking at a conference`,
+  type = 'website',
+  published,
+  modified,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
 ---
 
 <!doctype html>
@@ -17,18 +48,33 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:type" content="website" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content={profile.name} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {image === '/og-default.jpg' && <meta property="og:image:width" content="1200" />}
+    {image === '/og-default.jpg' && <meta property="og:image:height" content="630" />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    {type === 'article' && <meta property="article:author" content={profile.linkedin} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+
     <meta name="theme-color" content="#0b1220" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
-    />
     <script is:inline>
       // Runs before paint: dark is the default, a saved choice overrides it. Also turns on JS-only styles.
       (function () {

@@ -11,6 +11,8 @@ const articles = defineCollection({
     summary: z.string(),
     tag: z.string(),
     date: z.coerce.date(),
+    /** Set when an article is meaningfully revised; shown and used for search engines. */
+    updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
 });

@@ -13,17 +13,38 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
-const { title, summary, tag, date } = article.data;
-const published = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const { title, summary, tag, date, updated } = article.data;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  mainEntityOfPage: url,
+  url,
+  headline: title,
+  description: summary,
+  articleSection: tag,
+  keywords: tag.split('·').map((t) => t.trim()),
+  inLanguage: 'en',
+  datePublished: date.toISOString(),
+  dateModified: (updated ?? date).toISOString(),
+  image: new URL('/og-default.jpg', site).href,
+  author: { '@type': 'Person', '@id': new URL('/#person', site).href, name: profile.name, url: site.href },
+  publisher: { '@type': 'Person', '@id': new URL('/#person', site).href, name: profile.name },
+  isPartOf: { '@id': new URL('/#website', site).href },
+};
 ---
 
-<Base title={`${title} · ${profile.name}`} description={summary}>
+<Base title={`${title} · ${profile.name}`} description={summary} type="article" published={date} modified={updated} jsonLd={jsonLd}>
   <Header base="/" />
   <main class="section">
     <article class="article">
       <a href="/#articles" class="back">← All articles</a>
       <p class="meta muted">
-        <span class="tag">{tag}</span> · <time datetime={date.toISOString().slice(0, 10)}>{published}</time>
+        <span class="tag">{tag}</span> · <time datetime={date.toISOString().slice(0, 10)}>{fmt(date)}</time>
+        {updated && <> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time></>}
       </p>
       <h1>{title}</h1>
       <p class="summary muted">{summary}</p>
