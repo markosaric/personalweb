@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 // Share cards (og:image) are drawn at build time: text on the site's dark
 // background, no photo. 1200×630 is the size LinkedIn, X and Facebook expect.
@@ -18,6 +19,17 @@ const fonts = [
   { name: 'Space Grotesk', weight: 700 as const, data: font('space-grotesk', 'space-grotesk-latin-700-normal.woff') },
   { name: 'Space Grotesk Ext', weight: 700 as const, data: font('space-grotesk', 'space-grotesk-latin-ext-700-normal.woff') },
 ];
+
+// The homepage hero photo, cropped to the card and embedded as a data URI.
+// Resolved from the project root: this file is bundled before it runs.
+const PHOTO = 'src/assets/photos/header.jpg';
+let photo: Promise<string> | undefined;
+const background = () =>
+  (photo ??= sharp(readFileSync(PHOTO))
+    .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover' })
+    .jpeg({ quality: 80 })
+    .toBuffer()
+    .then((b) => `data:image/jpeg;base64,${b.toString('base64')}`));
 
 const INTER = 'Inter, "Inter Ext"';
 const SPACE = '"Space Grotesk", "Space Grotesk Ext"';
@@ -36,10 +48,14 @@ interface Card {
 }
 
 export async function renderOgImage({ kicker, title, footer }: Card): Promise<ArrayBuffer> {
+  const bg = await background();
   const size = title.length > 70 ? 56 : title.length > 40 ? 66 : 80;
-  const tree = h(
+  const content = h(
     'div',
     {
+      position: 'absolute',
+      top: 0,
+      left: 0,
       // Satori sizes boxes without padding and border, so subtract them here.
       width: OG_WIDTH - 2 * 80 - 16,
       height: OG_HEIGHT - 2 * 64,
@@ -47,8 +63,8 @@ export async function renderOgImage({ kicker, title, footer }: Card): Promise<Ar
       flexDirection: 'column',
       justifyContent: 'space-between',
       padding: '64px 80px',
-      backgroundColor: C.bg,
-      backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(47,111,235,0.35) 0%, rgba(11,18,32,0) 55%)',
+      // Same scrim as the hero: solid on the text side, the photo showing through on the right.
+      backgroundImage: 'linear-gradient(90deg, rgba(11,18,32,0.95) 0%, rgba(11,18,32,0.86) 55%, rgba(11,18,32,0.6) 100%)',
       borderLeft: `16px solid ${C.accent}`,
       fontFamily: INTER,
       color: C.text,
@@ -69,6 +85,10 @@ export async function renderOgImage({ kicker, title, footer }: Card): Promise<Ar
       ]),
     ],
   );
+  const tree = h('div', { display: 'flex', position: 'relative', width: OG_WIDTH, height: OG_HEIGHT, backgroundColor: C.bg }, [
+    { type: 'img', props: { src: bg, width: OG_WIDTH, height: OG_HEIGHT, style: { position: 'absolute', top: 0, left: 0 } } },
+    content,
+  ]);
   const svg = await satori(tree as never, { width: OG_WIDTH, height: OG_HEIGHT, fonts });
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng();
   return png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength) as ArrayBuffer;
