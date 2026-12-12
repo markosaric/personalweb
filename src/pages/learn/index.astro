@@ -12,7 +12,7 @@ const { tracks, lessons, trackById, lessonsByTrack, weeks, latest } = await getL
 const earlier = weeks.slice(1);
 ---
 
-<Base title={`${copy.title} · ${profile.name}`} description={copy.tagline}>
+<Base title={`${copy.title} · ${profile.name}`} description={copy.tagline} noindex={lessons.length === 0}>
   <Header base="/" />
   <main>
     <section class="section">

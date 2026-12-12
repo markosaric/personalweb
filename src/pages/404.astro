@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+---
+
+<Base title={`Page not found · ${profile.name}`} description="This page doesn't exist. Head back to the homepage for talks, articles and more." noindex>
+  <Header base="/" />
+  <main class="section">
+    <div class="container notfound">
+      <p class="code muted">404</p>
+      <h1>This page doesn't exist</h1>
+      <p class="muted">The link may be old, or the page has moved.</p>
+      <p><a href="/" class="button button--primary">Back to the homepage</a></p>
+    </div>
+  </main>
+  <Contact />
+</Base>
+
+<style>
+  .notfound {
+    max-width: 720px;
+    text-align: center;
+  }
+
+  .code {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.1;
+  }
+</style>

@@ -10,7 +10,9 @@ import Articles from '../components/Articles.astro';
 import Contact from '../components/Contact.astro';
 import Learn from '../components/Learn.astro';
 import { getLearn } from '../lib/learn';
-import { profile } from '../data/profile';
+import { profile, socials } from '../data/profile';
+import headshot from '../assets/photos/headshot.jpg';
+import { getImage } from 'astro:assets';
 
 const latestArticles = (await getCollection('articles', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -23,9 +25,43 @@ const showLearn = learn.lessons.length > 0;
 // so the first one after it is plain. Hidden sections are skipped.
 const after = [showArticles && 'articles', showLearn && 'learn', 'about', 'certs'].filter(Boolean);
 const band = (id: string) => after.indexOf(id) % 2 === 1;
+
+const site = Astro.site!;
+const photo = await getImage({ src: headshot, width: 640, format: 'jpeg' });
+const personId = new URL('/#person', site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': new URL('/#website', site).href,
+    url: site.href,
+    name: profile.name,
+    inLanguage: 'en',
+    publisher: { '@id': personId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: site.href,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      alternateName: 'Marko Saric',
+      url: site.href,
+      image: new URL(photo.src, site).href,
+      jobTitle: profile.jobTitle,
+      description: profile.tagline,
+      worksFor: { '@type': 'Organization', name: profile.employer.name, url: profile.employer.url },
+      homeLocation: { '@type': 'Place', name: profile.location },
+      knowsAbout: ['Azure', 'DevOps', '.NET', 'C#', 'Azure Cosmos DB', 'AI agents', 'Software architecture'],
+      sameAs: socials.map((s) => s.url),
+    },
+  },
+];
 ---
 
-<Base title={`${profile.name} · Software Developer and Conference Speaker`} description={profile.description}>
+<Base title={`${profile.name} · Software Developer and Conference Speaker`} description={profile.description} jsonLd={jsonLd}>
   <Header />
   <main>
     <Hero />
